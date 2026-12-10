@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="陈可人的自媒体账号、市场分析与互动叙事作品集">
+<title>kokochen · 陈可人作品集</title>
+<style>:root {
+  color-scheme: light;
+  --white: #fff;
+  --ink: #21332b;
+  --muted: #4a5751;
+  --green: #3c6251;
+  --line: #d7e5dd;
+  --rule: #adcbbd;
+  --pale: #f0f6f2;
+  --serif: "Songti SC","Noto Serif CJK SC",SimSun,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --script: "Snell Roundhand","Edwardian Script ITC","Apple Chancery",cursive;
+  --bar: 64px;
+  --gutter: clamp(73px,calc(8vw + 12px),122px);
+}
+*,*::before,*::after { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--ink); background: var(--white); font: 15px/1.68 var(--sans); overflow-x: clip }
+h1,h2,h3,p,dl,dd,figure,ul { margin: 0 }
+a { color: inherit; text-underline-offset: .23em }
+button { font: inherit; color: inherit }
+img { display: block; max-width: 100%; height: auto }
+:focus-visible { outline: 2px solid #45826c; outline-offset: 4px }
+.page:focus { outline: none }
+.skip { position: fixed; z-index: 8; left: 12px; top: 8px; transform: translateY(-160%); padding: 8px 12px; background: white }
+.skip:focus { transform: none }
+
+.topbar { height: var(--bar); position: sticky; z-index: 4; top: 0; border-bottom: 1px solid #e4ece7; background: white }
+.topbar-inner {
+  width: min(1160px,calc(100% - 44px)); height: 100%; margin-inline: auto;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+}
+.wordmark { justify-self: start; font: italic 30px/1 Baskerville,Georgia,serif; text-decoration: none }
+.chapters { display: flex; gap: clamp(14px,3vw,36px); font-size: 13px }
+.chapters a { text-decoration: none }
+.chapters a:is(:hover,[aria-current]) { color: var(--green); text-decoration: underline }
+.return { justify-self: end; color: var(--green); border-bottom: 1px solid var(--rule); font-size: 13px; text-decoration: none; white-space: nowrap }
+.return:hover { border-color: currentColor }
+main { min-height: calc(100svh - var(--bar)); touch-action: pan-y pinch-zoom }
+.page { min-height: calc(100svh - var(--bar)); scroll-margin-top: var(--bar) }
+.reading {
+  width: min(1160px,calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: clamp(24px,4vh,45px) 0 34px;
+}
+.page-heading { margin-bottom: clamp(16px,2.7vh,27px) }
+.page-heading h2,.closing-frame h2 { font: 600 clamp(28px,3.2vw,46px)/1.18 var(--serif); letter-spacing: -.025em }
+.page-heading p { color: var(--muted); max-width: 108ch; margin-top: 8px }
+.columns,.social-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(18px,3vw,38px); align-items: start }
+.social-panels { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,2.3vw,30px) }
+.panel { min-width: 0; border-top: 2px solid var(--rule); padding-top: 12px }
+.panel h3 { font: 600 clamp(18px,1.8vw,24px)/1.3 var(--serif); margin-bottom: 8px }
+.panel p { color: var(--muted); font-size: 14px }
+.panel p+p { margin-top: .56em }
+.panel p.note { margin-top: 7px; font-size: 12px }
+
+.metrics {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1px; margin-bottom: clamp(15px,2.6vh,22px); background: var(--line);
+  border-block: 1px solid var(--line);
+}
+.metrics div { background: var(--pale); padding: 10px 14px; display: flex; flex-direction: column-reverse }
+.metrics dd { font: 600 clamp(24px,2.6vw,35px)/1.08 var(--serif); color: var(--green) }
+.metrics dt { color: var(--muted); font-size: 12px; margin-top: 4px }
+.pictures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 10px; align-items: start; margin-top: 16px }
+figure { min-width: 0 }
+figcaption { text-align: center; color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.42 }
+.zoom { min-width: 0; display: block; margin-inline: auto; padding: 0; border: 0; background: white; cursor: zoom-in }
+.zoom img { object-fit: contain; width: auto; max-height: var(--image-height,245px); margin: auto }
+.zoom:hover { box-shadow: 0 0 0 1px var(--rule) }
+.social-captures { --image-height: 108px; grid-auto-flow: row; grid-template-columns: 1fr }
+.social-captures .zoom { margin-inline: 0 }
+.video-columns { grid-template-columns: minmax(0,2fr) minmax(0,3fr) }
+.video-captures { --image-height: min(42vh,344px) }
+.market-pricing { grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr) }
+.field-captures { --image-height: min(32vh,245px) }
+.price-captures { --image-height: min(21vh,156px); align-items: center; grid-template-columns: 1.1fr .65fr 1.15fr }
+.review-captures { --image-height: 113px; grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.review-captures figure:last-child { grid-column: 1 / -1 }
+.supply-captures { --image-height: 144px }
+.budget-columns { grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr) }
+.budget-summary h3:not(:first-child) { margin-top: 20px }
+.budget-summary p.note { margin-top: 17px }
+.launch-columns .panel { display: flex; flex-direction: column; height: 100% }
+.launch-columns table { margin-top: auto }
+.launch-columns .panel p:last-of-type { margin-bottom: 18px }
+.source-captures,.sample-captures { --image-height: min(50vh,393px) }
+.sources { list-style: none; padding: 0; margin: 10px 0 0 }
+.sources li { padding: 4px 0; border-bottom: 1px solid #deebe3; color: var(--muted); font-size: 13px; overflow-wrap: anywhere }
+.sources a { color: var(--green) }
+.game-columns .panel { display: flex; flex-direction: column; height: 100% }
+.game-columns .panel p:last-of-type { margin-bottom: 15px }
+.game-columns .pictures { margin-top: auto }
+.game-captures { --image-height: min(38vh,312px) }
+.development-columns { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) }
+.script-captures { --image-height: min(37vh,304px); align-items: center; grid-template-columns: 2.05fr 1fr }
+.feedback-captures { --image-height: min(33vh,247px); align-items: center }
+
+table { border-collapse: collapse; width: 100%; margin-top: 12px; color: var(--ink); font-size: 12.5px; line-height: 1.48 }
+th,td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+thead th,.total :is(td,th) { color: var(--green); background: var(--pale); font-weight: 650 }
+.budget-table table { margin-top: 0 }
+.budget-table :is(th,td):nth-child(2) { white-space: nowrap }
+
+.projects,.top,.thanks { display: grid; align-items: center }
+.projects .reading { padding-bottom: 66px }
+.cards { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: clamp(11px,2.3vw,25px); perspective: 1100px; margin-top: clamp(24px,5vh,52px) }
+.card {
+  --turn: 0deg; --lift: 0px;
+  text-decoration: none; border: 1px solid var(--line); background: white; min-width: 0;
+  box-shadow: 0 7px 22px #233f2d13; 
+  transform: translateY(var(--lift)) rotateY(var(--turn));
+  transition: transform .46s cubic-bezier(.18,.7,.26,1),border-color .24s,box-shadow .28s;
+}
+.card:first-child { --turn: 14deg }
+.card:last-child { --turn: -14deg }
+.card:nth-child(2) { --lift: -8px; border-color: var(--rule) }
+.card:is(:hover,:focus-visible) { --turn: 0deg; --lift: -13px; border-color: #648f7d; box-shadow: 0 12px 28px #233f2d22 }
+.card-art { display: grid; place-items: center; background: var(--pale); height: clamp(123px,23vw,290px); padding: 10px }
+.card-art img { width: auto; height: auto; max-height: 100%; object-fit: contain }
+.card-art img { max-height: calc(clamp(123px,23vw,290px) - 20px) }
+.card-copy { padding: 10px 12px 13px }
+.card-copy h3 { font: 600 clamp(15px,1.64vw,22px)/1.35 var(--serif) }
+.card-copy p { margin-top: 6px; color: var(--muted); font-size: 12px }
+.credits-link { display: table; margin: 23px auto 0; color: var(--green); font-size: 12px }
+
+.top { cursor: pointer; text-align: center }
+.cover { align-self: center; padding: 6px 0 18px; overflow: hidden }
+.gate-stage {
+  position: relative; margin-inline: auto;
+  width: min(980px,100%,max(510px,calc((100svh - var(--bar) - 63px) * 1.5)));
+}
+.gate-scene { position: relative; width: 100%; aspect-ratio: 3 / 2; perspective: 830px; pointer-events: none }
+.gate-original { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.gate-ground { position: absolute; inset: 0; clip-path: inset(74.1% 0 0); opacity: 0 }
+.gate-ground img { width: 100%; height: 100% }
+.gate-leaf {
+  position: absolute; top: 8%; width: 27%; height: 66.3%; opacity: 0;
+  transform: rotateY(0); transition: transform .88s cubic-bezier(.4,.05,.23,1);
+}
+.gate-leaf img {
+  position: absolute; width: 370.37%; max-width: none; height: 150.83%;
+  left: var(--slice); top: -12.07%;
+  clip-path: inset(8% var(--cut-right) 25.7% var(--cut-left));
+}
+.gate-left { left: 23%; --slice: -85.185%; --cut-left: 23%; --cut-right: 50%; transform-origin: 19% center }
+.gate-right { left: 50%; --slice: -185.185%; --cut-left: 50%; --cut-right: 23%; transform-origin: 81% center }
+#top h1 {
+  position: absolute; top: 48%; left: 50%; width: 102%;
+  transform: translate(-50%,-41%); 
+  color: #1e392d; font: 700 clamp(49px,8vw,110px)/.83 var(--script);
+  letter-spacing: -.043em; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 4px white,0 0 14px white,0 0 30px #ffffffe6;
+  transition: opacity .34s ease,transform .55s ease;
+}
+#top h1 span { display: block }
+.signature { margin-top: -6px; font-size: 13px; font-weight: 600; letter-spacing: .13em }
+.enter { display: inline-block; margin-top: 8px; color: var(--green); text-decoration: none; border-bottom: 1px solid var(--rule); font-size: 12px }
+.enter span { margin-left: 2px }
+.gate-opening.motion-layers-ready .gate-original { visibility: hidden }
+.gate-opening.motion-layers-ready :is(.gate-ground,.gate-leaf) { opacity: 1 }
+.gate-opening .gate-left { transform: rotateY(86deg) }
+.gate-opening .gate-right { transform: rotateY(-86deg) }
+#top.gate-opening h1 { opacity: 0; transform: translate(-50%,-53%) scale(1.03) }
+.gate-opening :is(.signature,.enter) { opacity: 0; transition: opacity .34s ease }
+.gate-opening:not(.motion-layers-ready) .gate-original { opacity: 0; transition: opacity .65s ease }
+
+.thanks { place-items: center; padding: 30px var(--gutter) }
+.closing-frame { width: min(850px,100%); padding: clamp(38px,8vw,95px) 14px; border: 1px solid var(--rule); outline: 1px solid #e4eee7; outline-offset: 6px; background: radial-gradient(ellipse,var(--pale),white 77%); text-align: center }
+.closing-name { font: 700 clamp(30px,4.7vw,50px)/1.1 var(--script); color: var(--green) }
+.closing-frame h2 { margin: 7px 0 18px }
+.closing-frame a { color: var(--green); font-size: 13px }
+
+.turns { position: fixed; inset: 0; z-index: 3; pointer-events: none }
+.turn {
+  --size: clamp(54px,7.8vw,102px);
+  pointer-events: auto; position: absolute; bottom: max(8.5vh,env(safe-area-inset-bottom));
+  width: var(--size); aspect-ratio: 1;
+  display: grid; place-content: center; justify-items: center; gap: 8px; 
+  background: #ffffffed; color: var(--green); border: 1px solid var(--line); border-radius: 50%;
+  box-shadow: 0 4px 16px #27433914; cursor: pointer;
+  transition: background .2s,border-color .2s,transform .2s;
+}
+.turn:hover { background: var(--pale); border-color: var(--rule); transform: translateY(-3px) }
+.turn.next { left: max(10px,env(safe-area-inset-left)); bottom: max(6vh,env(safe-area-inset-bottom)) }
+.turn.previous { right: max(10px,env(safe-area-inset-right)) }
+.turn i { display: block; position: relative; width: calc(var(--size) * .51); height: calc(var(--size) * .3) }
+.turn i::before { position: absolute; content: ""; left: 1px; right: 0; top: calc(50% - 1px); border-top: 2px solid currentColor }
+.turn i::after { position: absolute; content: ""; right: 2px; top: 50%; width: 44%; aspect-ratio: 1; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg) }
+.turn.next i { transform: scaleX(-1) }
+.turn span { white-space: nowrap; font-size: clamp(9px,1.1vw,13px); line-height: 1 }
+
+dialog { max-width: min(96vw,1400px); max-height: 96vh; border: 1px solid var(--line); background: #fff; margin: auto; padding: 9px }
+dialog::backdrop { background: #18241fd9 }
+dialog img { max-height: 84vh; width: auto; margin-inline: auto; object-fit: contain }
+.close { display: block; margin: 0 0 6px auto; padding: 0 12px; border: 1px solid var(--line); background: white; font-size: 20px; cursor: pointer }
+@media (prefers-reduced-motion: no-preference) {
+  .projects.is-current .card { animation: cover-arrival .8s cubic-bezier(.15,.65,.28,1) backwards }
+  .projects.is-current .card:nth-child(2) { animation-delay: .09s }
+  .projects.is-current .card:nth-child(3) { animation-delay: .18s }
+  @keyframes cover-arrival {
+    from { opacity: 0; transform: translateY(42px) rotateY(-58deg) }
+    to { opacity: 1; transform: translateY(var(--lift)) rotateY(var(--turn)) }
+  }
+}
+@media (max-width: 900px) {
+  :root { --gutter: 63px }
+  .turn { --size: 49px; gap: 5px }
+  .turn.next { left: 6px }
+  .turn.previous { right: 6px }
+}
+@media (max-width: 680px) {
+  :root { --bar: 54px; --gutter: 18px }
+  body { font-size: 13.5px }
+  .reading { padding-block: 23px 86px }
+  .panel p { font-size: 13px }
+  .topbar-inner { width: calc(100% - 23px); gap: 7px }
+  .wordmark { font-size: 23px }
+  .chapters { font-size: 11px; gap: clamp(6px,2.4vw,11px); white-space: nowrap }
+  .return { font-size: 10px }
+  .cards { gap: 7px; margin-top: 26px }
+  .card { --turn: 0deg !important }
+  .card-art { height: clamp(96px,25vw,159px); padding: 5px }
+  .card-art img { max-height: calc(clamp(96px,25vw,159px) - 10px) }
+  .card-copy { padding: 7px 5px 9px }
+  .card-copy h3 { font-size: 13px }
+  .card-copy p { font-size: 10px; line-height: 1.4 }
+  #top h1 { font-size: clamp(44px,12vw,79px) }
+  .signature { margin-top: -2px }
+  .columns,.social-panels { grid-template-columns: minmax(0,1fr); gap: 25px }
+  .social-captures { --image-height: 75px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 10px }
+  .social-captures figure:only-child { grid-column: 1 / -1 }
+  .sources-columns { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: 13px }
+  .sample-captures { grid-auto-flow: row; gap: 9px }
+  .sample-captures img { max-height: min(24vh,175px) }
+  .social-captures figure { justify-self: start }
+  .video-captures { --image-height: min(35vh,250px) }
+  .supply-captures { --image-height: 130px }
+  .sample-captures,.game-captures { --image-height: min(35vh,249px) }
+  .turn { background: #fffffffa; bottom: max(12px,env(safe-area-inset-bottom)) }
+  .turn.next { bottom: max(12px,env(safe-area-inset-bottom)); left: max(10px,env(safe-area-inset-left)) }
+  .turn.previous { right: max(10px,env(safe-area-inset-right)) }
+  .budget-table :is(th,td):nth-child(2) { white-space: normal }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">跳到作品目录</a>
+<header class="topbar"><div class="topbar-inner">
+  <a class="wordmark" href="#top" aria-label="kokochen 首页">kokochen</a>
+  <nav class="chapters" aria-label="作品导航"><a href="#social">自媒体</a><a href="#market">市场分析</a><a href="#game">捡手机</a></nav>
+  <a class="return" href="#projects">返回目录</a>
+</div></header>
+<main id="portfolio"><article class="page top" id="top" aria-labelledby="top-title">
+<div class="cover"><div class="gate-stage">
+  <div class="gate-scene" aria-hidden="true">
+    <img class="gate-original" src="assets/df7e0ecc2a361b02.png" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="gate-ground"></div>
+    <div class="gate-leaf gate-left"></div><div class="gate-leaf gate-right"></div>
+  </div>
+  <h1 id="top-title" lang="en"><span>Welcome to my</span> <span>world</span></h1>
+</div>
+<p class="signature">陈可人  ·  Koko Chen</p>
+<a class="enter" href="#projects">推门进入 <span aria-hidden="true">↗</span></a>
+</div></article><article class="page projects" id="projects" aria-labelledby="projects-title" hidden><div class="reading"><header class="page-heading"><h2 id="projects-title">我的作品</h2><p>以下三个项目均由我个人独立完成·。</p></header><div class="cards"><a class="card" href="#social"><figure class="card-art"><img src="assets/e120ff909db2c1ab.png" width="1179" height="2556" alt="" loading="lazy"></figure><div class="card-copy"><h3>个人自媒体账号</h3><p>内容选题、短视频和商业合作</p></div></a><a class="card" href="#market"><figure class="card-art"><img src="assets/e4a5bf2871eda477.png" width="1210" height="776" alt="" loading="lazy"></figure><div class="card-copy"><h3>首尔有线耳机市场分析</h3><p>竞品、成本与 100 副试卖方案</p></div></a><a class="card" href="#game"><figure class="card-art"><img src="assets/9cce866d95882c50.png" width="235" height="350" alt="" loading="lazy"></figure><div class="card-copy"><h3>互动网页游戏《捡手机》</h3><p>交互叙事、剧本和试玩反馈</p></div></a></div><a class="credits-link" href="#thanks">致谢</a></div></article><article class="page social" id="social" aria-labelledby="social-title" data-project="social" hidden><div class="reading"><header class="page-heading"><h2 id="social-title">个人自媒体账号</h2><p>我独立负责小红书口播账号的选题、脚本、拍摄和剪辑，测试了热点评论、个人经历和 PR 视角。</p></header><dl class="metrics" aria-label="账号数据"><div><dt>运营周期</dt><dd>3 个月</dd></div><div><dt>累计发布</dt><dd>20 条</dd></div><div><dt>浏览过万</dt><dd>4 条</dd></div></dl><div class="social-panels"><section class="panel"><h3>热点评论与个人经历</h3><p>在起号初期，我的作品《关于西村力事件》从一个有争议的观点切入，引导观众对话题进行讨论，主要逻辑为追逐社会热点。浏览量最高的也是讨论度最高的一条视频：《家教历险记》以个人经历展开，在开头1s用：“不要挣穷人家的钱”作为钩子吸引观众，最终获得 11.7 万浏览和 2,042 次点赞。</p><div class="pictures social-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：关于西村力事件"><img src="assets/744306fcd23fb1e9.jpeg" width="871" height="363" alt="关于西村力事件" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：家教历险记"><img src="assets/6cc752bb216d96de.jpeg" width="1038" height="351" alt="家教历险记" loading="lazy"></button></figure></div></section><section class="panel"><h3>兼职经验分享</h3><p>我把找兼职的常用渠道整理成一期口播。1.9 万浏览让我看到了选题需求，但点赞只有275次，赞阅比不高的情况下让我继续思考，能否用自己的经历给出更有辨识度的信息。</p><div class="pictures social-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：找兼职渠道经验分享"><img src="assets/22164ff4e6f18183.jpeg" width="888" height="329" alt="找兼职渠道经验分享" loading="lazy"></button></figure></div></section><section class="panel"><h3>用 PR 视角拆解自媒体赛道</h3><p>我把在品牌方筛选博主的经验转为创作者选题，分享值得关注的内容赛道。这个角度和观点都比较新颖，最终这条作品获得 4.2 万浏览和 1,681 次点赞，点赞与浏览的比例明显高于前一条兼职分享。</p><div class="pictures social-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：本 PR 的倾情推荐"><img src="assets/8e12772ec9d003f3.jpeg" width="1047" height="341" alt="本 PR 的倾情推荐" loading="lazy"></button></figure></div></section></div></div></article><article class="page social-2" id="social-2" aria-labelledby="social-2-title" data-project="social" hidden><div class="reading"><header class="page-heading"><h2 id="social-2-title">好物分享与生活 Vlog</h2><p>从好物分享切入真实使用场景，用日常花费串联生活 Vlog。</p></header><div class="columns video-columns"><section class="panel"><h3>好物分享与商单</h3><p>此条视频内容是我从包的外观、容量和实际使用场景出发，说明它为什么适合上学和追星。作品的浏览量为 1,613，虽然流量并不算太高，但我也因为这条视频接到了三福商单。</p><div class="pictures video-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：追星上学好包分享"><img src="assets/e120ff909db2c1ab.png" width="1179" height="2556" alt="追星上学好包分享" loading="lazy"></button><figcaption>小红书 · 好物分享</figcaption></figure></div></section><section class="panel"><h3>生活 Vlog</h3><p>我在抖音尝试做过vlog赛道，主要是以「追星女攒钱」为题材，选择在抖音而不继续在小红书发布的原因是经过我的调查，简短的情绪类vlog在抖音的受众会更广。尝试了大约一个月以后，其中两条视频获得万次以上浏览，其余均在7-8千次左右，后因个人生活原因停更。</p><div class="pictures video-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：8 元一天的生活 Vlog"><img src="assets/ad824d672db23db5.png" width="1179" height="2556" alt="8 元一天的生活 Vlog" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：1.2 元一天的生活 Vlog"><img src="assets/3e477e5d46aa1fdb.png" width="1179" height="2556" alt="1.2 元一天的生活 Vlog" loading="lazy"></button></figure></div></section></div></div></article><article class="page market" id="market" aria-labelledby="market-title" data-project="market" hidden><div class="reading"><header class="page-heading"><h2 id="market-title">首尔有线耳机市场分析</h2><p>从弘大走访出发，比较平价 USB-C 有线耳机的线上供给、买家反馈、跨境成本与首发渠道。方案尚未试卖。</p></header><div class="columns market-pricing"><section class="panel"><h3>从弘大走访找到机会</h3><p>我在 Instagram 看到有线耳机被用作穿搭配饰。走访弘大地铁站内多家手机配件店后，我只在大创找到基础黑色款。线上已有动物造型、五色星星和耳机与手机壳搭配的波点款。</p><p>我想验证平价设计款能否吸引已有购买意图的用户，并比较 Coupang 试卖和线下供货两种路径。</p><div class="pictures field-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：小熊有线耳机的穿搭截图"><img src="assets/800a9a55d73d3d1d.jpeg" width="1179" height="2096" alt="小熊有线耳机的穿搭截图" loading="lazy"></button><figcaption>穿搭样本 · Instagram</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：五色星星款展示"><img src="assets/2f4dd80a5f216838.png" width="1179" height="2556" alt="五色星星款展示" loading="lazy"></button><figcaption>五色星星款 · 店铺展示</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：波点耳机与同款手机壳"><img src="assets/786d599618e933b3.png" width="1179" height="2556" alt="波点耳机与同款手机壳" loading="lazy"></button><figcaption>波点耳机与手机壳的组合</figcaption></figure></div></section><section class="panel"><h3>竞品与拟议首发价</h3><p>韩国电商已有设计款，国内供应平台也有外观接近的商品。拟以 ₩12,000 试卖，比 ₩15,900 的同类样本低 ₩3,900，与折后 ₩11,610 的星点款接近。</p><table aria-label="可比商品与页面价格"><thead><tr><th scope="col">可比商品与渠道</th><th scope="col">截图显示价</th></tr></thead><tbody><tr><td>Coupang 粉色星点 USB-C</td><td>标价 ₩12,900，折后 ₩11,610</td></tr><tr><td>Coupang 粉色波点 USB-C</td><td>₩15,900</td></tr><tr><td>Coupang earpearp 白色波点</td><td>₩17,330</td></tr><tr><td>earpearp 官网 Dot Pop</td><td>标价 ₩30,000，12 月 4–10 日活动价 ₩19,800</td></tr></tbody></table><p class="note">截图价格未统一计入运费与优惠资格。</p><div class="pictures price-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：Coupang 上相近设计型有线耳机的价格对比"><img src="assets/e4a5bf2871eda477.png" width="1210" height="776" alt="Coupang 上相近设计型有线耳机的价格对比" loading="lazy"></button><figcaption>Coupang 竞品对照</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：粉色波点款 15,900 韩元"><img src="assets/5a5cb586c2341735.png" width="474" height="866" alt="粉色波点款 15,900 韩元" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：earpearp 官网活动价 19,800 韩元"><img src="assets/14861be2e2312ab7.png" width="1780" height="1466" alt="earpearp 官网活动价 19,800 韩元" loading="lazy"></button></figure></div></section></div></div></article><article class="page market-2" id="market-2" aria-labelledby="market-2-title" data-project="market" hidden><div class="reading"><header class="page-heading"><h2 id="market-2-title">选品门槛与首批配色</h2><p>首批计划测试 100 副。先验证日常听感，再比较配色、佩戴感和采购价。</p></header><div class="columns selection-columns"><section class="panel"><h3>把日常听感设为选品门槛</h3><p>抽看的评价常提到外观。蓝色波点款有买家认为听歌音质一般，但外观符合预期。黑色星点款有买家认为能日常使用，但声音清晰度普通、线偏短。粉色星点款有买家肯定外观、佩戴感与即插即用。</p><p>测试时用同一台手机、相近音量与同一段人声和音乐试听，先排除明显发闷、有杂音或声道不均衡的款式，再比较配色、佩戴感和采购价。商品页写清 USB-C 接口及已验证的兼容机型。</p><div class="pictures review-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：Coupang 蓝色波点款评价"><img src="assets/250def3048bb98e7.png" width="950" height="674" alt="Coupang 蓝色波点款评价" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：Coupang 黑色星点款评价"><img src="assets/e8f80ac83bb228af.png" width="962" height="546" alt="Coupang 黑色星点款评价" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：Coupang 粉色星点款评价"><img src="assets/7227536824d45985.png" width="1928" height="670" alt="Coupang 粉色星点款评价" loading="lazy"></button></figure></div></section><section class="panel"><h3>七色同步试卖</h3><p>首批 100 副，采用波点、星星等元素做自有配色。样品须通过试听并能核实设计来源。采购样本中，波点款部分标 ¥9.80，彩色星星款部分标 ¥11.50，立体造型款部分标 ¥13。另有 ¥7.99 的 3.5 mm 款，用作造型参考。</p><table aria-label="首批备货数量"><thead><tr><th scope="col">颜色</th><th scope="col">首批数量</th></tr></thead><tbody><tr><td>黑、白</td><td>各 20 副</td></tr><tr><td>粉、黄、蓝、绿、紫</td><td>各 12 副</td></tr></tbody></table><p class="note">按单色净售出量除以该色首批库存比较表现。具体接口、配色、采购量与成交价以型号报价为准。</p><div class="pictures supply-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：1688 波点款采购价格"><img src="assets/8eefc85e941ffe55.jpeg" width="1179" height="1691" alt="1688 波点款采购价格" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：1688 彩色星星款"><img src="assets/6df819044b3095d6.jpeg" width="1179" height="1736" alt="1688 彩色星星款" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：1688 立体造型款"><img src="assets/c9064543b7425aee.jpeg" width="1179" height="1736" alt="1688 立体造型款" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：1688 3.5 毫米造型参考款"><img src="assets/ccd6e7c13206a31a.jpeg" width="1179" height="1578" alt="1688 3.5 毫米造型参考款" loading="lazy"></button></figure></div></section></div></div></article><article class="page market-3" id="market-3" aria-labelledby="market-3-title" data-project="market" hidden><div class="reading"><header class="page-heading"><h2 id="market-3-title">预算与售罄情景</h2><p>以首批 100 副、30 天试卖为例。金额按人民币折算。</p></header><div class="columns budget-columns"><section class="panel budget-summary"><h3>¥8,000 可动用资金上限</h3><p>按 100 副、每单一副、10 kg 批量头程、韩国端 Rocket Growth 履约、30 天试卖与零付费广告估算。可动用资金上限 ¥8,000，示算汇率 ¥1＝₩200。</p><h3>¥1,900–2,740 预计经营余额</h3><p>以 ₩12,000 售出 100 副，销售额约 ¥6,000。扣除已估算项目，经营余额约 ¥1,900–2,740，相当于每副 ¥19–27.4。</p><p class="note">销售端税务及新增检测、认证费用待确认。头程以计费重与转仓报价为准，清关税费取决于商品归类与原产地资格，平台费率按实际类目和履约方案更新。</p></section><div class="budget-table"><table aria-label="每副成本测算"><thead><tr><th scope="col">项目</th><th scope="col">人民币／副</th><th scope="col">测算依据</th></tr></thead><tbody><tr><td>采购</td><td>9.80–13.00</td><td>1688 规格标价</td></tr><tr><td>跨境及转运</td><td>1.82</td><td>10 kg 海运 ₩21,340／批，转运预留 ₩15,000／批</td></tr><tr><td>商业清关</td><td>1.65</td><td>参考代理费 ₩33,000／批</td></tr><tr><td>进口税费</td><td>2.18–2.79</td><td>关税 8%、增值税 10%，增值税按现金支出计</td></tr><tr><td>额外包装</td><td>1.50–6.00</td><td>每副 ₩300–1,200，原盒已含时免重复计入</td></tr><tr><td>韩国仓储</td><td>0</td><td>假设满足 30 天免费条件</td></tr><tr><td>退货预留</td><td>1.25</td><td>每百单退 5 单，每单损耗 ₩5,000</td></tr><tr><td>佣金与境内履约</td><td>14.43</td><td>售价 × 7.8% 加 ₩1,950 入出库与派送起步价</td></tr><tr><td>广告</td><td>0</td><td>先验证自然搜索</td></tr><tr class="total"><th scope="row">合计</th><td>32.6–40.9</td><td>整批约 ¥3,260–4,100</td></tr></tbody></table></div></div></div></article><article class="page market-4" id="market-4" aria-labelledby="market-4-title" data-project="market" hidden><div class="reading"><header class="page-heading"><h2 id="market-4-title">Coupang 试卖与补货标准</h2><p>先用自然流量验证需求。根据点击、下单和单件贡献决定调价、投流或补货。</p></header><div class="columns launch-columns"><section class="panel"><h3>先在 Coupang 验证需求</h3><p>商品页突出七种配色、穿搭效果及兼容说明。下单率按同一统计期订单数除以商品详情页浏览量计算。</p><p>线上验证后，可向现有地铁站手机壳及配件店小批量供货，观察顾客现场看实物、核对接口后的购买情况，以及门店动销和补货意愿。</p><table aria-label="首发观察与对应动作"><thead><tr><th scope="col">观察结果</th><th scope="col">拟议动作</th></tr></thead><tbody><tr><td>有曝光，点击少</td><td>调整首图、标题和配色展示，比较点击率。</td></tr><tr><td>浏览高，下单低</td><td>先检查含运费到手价、配送和兼容说明。若价格是主要障碍，测试 ₩10,000 短促。</td></tr><tr><td>浏览有限，成交稳定</td><td>限额测试站内 CPC。获客成本低于扣除商品、平台和全部履约费用后的订单余额，再考虑加预算。</td></tr></tbody></table></section><section class="panel"><h3>用 30 天决定是否补货</h3><p>净销量扣除取消和退货。先用平价定位与听感门槛筛选商品，再根据真实转化和单件贡献决定是否扩大投入。</p><table aria-label="30 天判断标准"><thead><tr><th scope="col">30 天表现</th><th scope="col">决定</th></tr></thead><tbody><tr><td>净售 ≥60 副且单件贡献为正</td><td>优先补货，评估线下供货试点。</td></tr><tr><td>净售 20–59 副，或详情浏览不足 300 次</td><td>按当前信号调整，再跟踪数据。</td></tr><tr><td>详情浏览达到 300 次、调整后仍净售不足 20 副，或单件贡献不为正</td><td>暂停补货与线下拓展。</td></tr></tbody></table></section></div></div></article><article class="page market-5" id="market-5" aria-labelledby="market-5-title" data-project="market" hidden><div class="reading"><header class="page-heading"><h2 id="market-5-title">调研来源与补充样本</h2><p>商品、评价、平台费用和跨境成本的参考资料，以及白线耳机的穿搭截图。</p></header><div class="columns sources-columns"><section class="panel"><h3>走访、平台与费率资料</h3><ul class="sources"><li>弘大个人走访 · Instagram · 1688</li><li><a href="https://www.coupang.com/np/search?q=type+c+earphone" target="_blank" rel="noopener noreferrer">Coupang 商品与评价</a></li><li><a href="https://earpearp.com/product/detail.html?product_no=33148" target="_blank" rel="noopener noreferrer">earpearp 官网商品页</a></li><li><a href="https://globalsellers.coupang.com/en/how-much-does-selling-on-coupang-cost/" target="_blank" rel="noopener noreferrer">Coupang 销售费率</a></li><li><a href="https://marketplace.coupang.com/rocketgrowth-fee-after-zerocostpromotion" target="_blank" rel="noopener noreferrer">Rocket Growth 履约费</a></li><li><a href="https://ads.coupang.com/AdsOpt.html" target="_blank" rel="noopener noreferrer">Coupang 站内广告</a></li><li><a href="https://baedajipick.com/compare/10kg/" target="_blank" rel="noopener noreferrer">中韩海运费率</a></li><li><a href="https://www.duly.co.kr/guide/knowledge/pricing" target="_blank" rel="noopener noreferrer">商业报关费用</a></li><li><a href="https://ship.eumlogics.kr/guide/fulfillment-fee" target="_blank" rel="noopener noreferrer">包装费率</a></li><li><a href="https://www.customs.go.kr/english/ad/ct/CustomsTariffList.do" target="_blank" rel="noopener noreferrer">韩国关税厅税则</a></li><li><a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" target="_blank" rel="noopener noreferrer">进口增值税说明</a></li><li><a href="https://helptariff.com/ko/cn-kr/hs-851830" target="_blank" rel="noopener noreferrer">耳机税率参考</a></li><li><a href="https://www.rra.go.kr/ko/license/A_b_popup_keyno.do?key_no=R-R-AZ0-AZT-350C" target="_blank" rel="noopener noreferrer">USB-C 耳机登记示例</a></li></ul></section><section class="panel"><h3>白线耳机穿搭样本</h3><div class="pictures sample-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：白线耳机穿搭样本一"><img src="assets/8e3c0b6c3096f6cc.png" width="1179" height="2097" alt="白线耳机穿搭样本一" loading="lazy"></button><figcaption>白线耳机 · 穿搭样本一</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：白线耳机穿搭样本二"><img src="assets/9ec5c690a1402074.png" width="1179" height="2096" alt="白线耳机穿搭样本二" loading="lazy"></button><figcaption>白线耳机 · 穿搭样本二</figcaption></figure></div></section></div></div></article><article class="page game" id="game" aria-labelledby="game-title" data-project="game" hidden><div class="reading"><header class="page-heading"><h2 id="game-title">互动网页游戏《捡手机》</h2><p>「捡手机」为近些年在海外兴起后流进国内的一款互动式游戏。玩家以捡到一部虚构的手机为开端，通过读日记、探索应用、交互信息等手机功能来拼出完整的故事。我用ai辅助攻克编程问题，将我的想法完整复刻进入游戏内部</p></header><div class="columns game-columns"><section class="panel"><h3>从设置身份进入故事</h3><p>开场时，玩家设置称呼并选择剧情倾向。选择会影响接下来的故事走向和结局。输入界面（涉及隐私信息作打码处理）允许玩家通过敲击键盘主动发出消息，不仅能延续真实手机体验，而且通过对话内容推进剧情发展。</p><div class="pictures game-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：游戏开场设置"><img src="assets/9cce866d95882c50.png" width="235" height="350" alt="游戏开场设置" loading="lazy"></button><figcaption>开场设置</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：对话与键盘输入"><img src="assets/a514821cc36fa1ee.png" width="157" height="328" alt="对话与键盘输入" loading="lazy"></button><figcaption>对话与键盘输入</figcaption></figure></div></section><section class="panel"><h3>用应用界面交代情节</h3><p>日记按日期呈现，玩家可以在翻阅时串起关键线索，并共感游戏主人公情绪，增加代入感和体验感。模拟购物和其他应用补充了角色的日常细节，也让手机里有更多可探索的部分，增加游戏的趣味性。</p><div class="pictures game-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：游戏日记"><img src="assets/4213e1d89c5ee5ad.png" width="157" height="328" alt="游戏日记" loading="lazy"></button><figcaption>按日期编排的日记</figcaption></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：模拟购物应用"><img src="assets/95c01a0cddd3927b.png" width="157" height="328" alt="模拟购物应用" loading="lazy"></button><figcaption>模拟购物应用</figcaption></figure></div></section></div></div></article><article class="page game-2" id="game-2" aria-labelledby="game-2-title" data-project="game" hidden><div class="reading"><header class="page-heading"><h2 id="game-2-title">剧本、分支设计与试玩反馈</h2><p>从 13,001 字原稿到可操作的对话、记录和分支，再根据试玩反馈记录后续改动。</p></header><div class="columns development-columns"><section class="panel"><h3>从剧本到分支设计</h3><p>我独立完成了 13,001 字的剧情及交互设计。在原稿中明确标注推进节点与不同走向，再把这些节点通过ai编程对应到手机上的对话、记录和操作，让剧情能按照我所写的方向顺利进行，并且玩家也能顺利推进、游玩。</p><div class="pictures script-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：局部遮盖的剧本原稿"><img src="assets/cd718c472bcd7620.png" width="249" height="244" alt="局部遮盖的剧本原稿" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：13,001 字的原稿字数记录"><img src="assets/ed48d98a8c1a10c5.png" width="176" height="40" alt="13,001 字的原稿字数记录" loading="lazy"></button><figcaption>原稿字数记录</figcaption></figure></div></section><section class="panel"><h3>试玩反馈</h3><p>作品发布在海外平台，个人隐私问题发布链接不便公开。在评论中大多数玩家都给予了正向反馈，也有部分玩家提出人设ooc或剧情沉浸度仍需提高，这也成为了我后续改进的方向。这里展示朋友的试玩反馈。试玩者有的回应了剧情，也有人指出回复消息时页面会放大。我把这条反馈记录为后续检查手机端输入框和缩放行为的方向。</p><div class="pictures feedback-captures"><figure class=""><button class="zoom" type="button" aria-label="放大图片：试玩者提到回复消息时页面会放大"><img src="assets/2e6135ec69dc498f.jpeg" width="997" height="696" alt="试玩者提到回复消息时页面会放大" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：试玩者的剧情反馈"><img src="assets/a74568975bdd2905.jpeg" width="1003" height="1303" alt="试玩者的剧情反馈" loading="lazy"></button></figure><figure class=""><button class="zoom" type="button" aria-label="放大图片：试玩者分享对游戏的感受"><img src="assets/f2a7ae275ec52043.jpeg" width="782" height="508" alt="试玩者分享对游戏的感受" loading="lazy"></button></figure></div></section></div></div></article><article class="page thanks" id="thanks" aria-labelledby="thanks-title" hidden><div class="closing-frame"><p class="closing-name" lang="en">Koko Chen</p><h2 id="thanks-title">感谢您看到这里</h2><a href="mailto:chenkeren225@163.com">chenkeren225@163.com</a></div></article></main>
+<nav class="turns" aria-label="作品集翻页" hidden>
+  <button class="turn next" type="button"><i aria-hidden="true"></i><span>下一页</span></button>
+  <button class="turn previous" type="button"><i aria-hidden="true"></i><span>上一页</span></button>
+</nav>
+<dialog id="image-view" aria-label="图片查看"><button type="button" class="close" aria-label="关闭图片">×</button><img alt=""></dialog>
+<script>{
+  const main = document.getElementById('portfolio');
+  const pages = [...main.querySelectorAll(':scope > .page')];
+  const home = pages[0];
+  const original = home.querySelector('.gate-original');
+  const turns = document.querySelector('.turns');
+  const next = turns.querySelector('.next');
+  const previous = turns.querySelector('.previous');
+  const chapterLinks = [...document.querySelectorAll('.chapters a')];
+  const dialog = document.getElementById('image-view');
+  const imageView = dialog.querySelector('img');
+  const limitedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const interactive = 'a,button,label,input,textarea,select,[contenteditable],dialog';
+  let current = -1;
+  let openingTimer;
+  let swipe;
+  let ignoreTapUntil = 0;
+  let zoomTrigger;
+
+  const gateLayers = [...home.querySelectorAll('.gate-ground,.gate-leaf')].map(container => {
+    const image = new Image();
+    image.alt = '';
+    image.src = original.src;
+    container.append(image);
+    return image;
+  });
+  Promise.all(gateLayers.map(image => image.decode())).then(() => {
+    home.classList.add('motion-layers-ready');
+  }).catch(() => {
+    // The closed artwork remains visible if the animation layers cannot be decoded.
+  });
+
+  function neighbor(index, direction) {
+    const project = pages[index]?.dataset.project;
+    const adjacent = pages[index + direction];
+    return project && adjacent?.dataset.project === project ? adjacent : null;
+  }
+
+  function showPage() {
+    clearTimeout(openingTimer);
+    openingTimer = undefined;
+    home.classList.remove('gate-opening');
+    const requested = location.hash.slice(1) || 'top';
+    const index = Math.max(0, pages.findIndex(page => page.id === requested));
+    if (index === current) return;
+
+    const oldIndex = current;
+    current = index;
+    const page = pages[index];
+    for (const item of pages) {
+      item.hidden = item !== page;
+      item.classList.toggle('is-current', item === page);
+    }
+    next.hidden = !neighbor(index, 1);
+    previous.hidden = !neighbor(index, -1);
+    turns.hidden = next.hidden && previous.hidden;
+    for (const link of chapterLinks) {
+      if (link.hash === '#' + page.dataset.project) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+    if (oldIndex >= 0) {
+      page.tabIndex = -1;
+      page.focus({ preventScroll: true });
+    }
+    if (page !== home && !limitedMotion.matches && typeof page.animate === 'function') {
+      page.getAnimations().forEach(animation => animation.cancel());
+      const offset = page.id === 'projects' ? 0 : current > oldIndex ? -18 : 18;
+      const reveal = page.animate([
+        { opacity: .55, transform: 'translateX(' + offset + 'px)' },
+        { opacity: 1, transform: 'translateX(0)' },
+      ], { duration: 460, easing: 'cubic-bezier(.22,.7,.2,1)' });
+      setTimeout(() => { if (reveal.playState === 'running') reveal.finish(); }, 500);
+    }
+  }
+
+  function openGate() {
+    if (openingTimer !== undefined) return;
+    if (limitedMotion.matches) {
+      location.hash = 'projects';
+      return;
+    }
+    home.classList.add('gate-opening');
+    openingTimer = setTimeout(() => { location.hash = 'projects'; }, 880);
+  }
+
+  function turn(direction) {
+    if (current === 0 && direction === 1) {
+      openGate();
+      return;
+    }
+    const page = neighbor(current, direction);
+    if (page) location.hash = page.id;
+  }
+
+  function openImage(trigger) {
+    if (typeof dialog.showModal !== 'function') return;
+    zoomTrigger = trigger;
+    const source = trigger.querySelector('img');
+    imageView.alt = source.alt;
+    imageView.src = source.currentSrc || source.src;
+    dialog.showModal();
+  }
+
+  next.addEventListener('click', () => turn(1));
+  previous.addEventListener('click', () => turn(-1));
+  window.addEventListener('hashchange', showPage);
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    const zoom = target.closest('.zoom');
+    if (zoom) {
+      if (performance.now() >= ignoreTapUntil) openImage(zoom);
+      return;
+    }
+    if (current === 0 && target.closest('a')?.getAttribute('href') === '#projects') {
+      event.preventDefault();
+      openGate();
+      return;
+    }
+    if (target.closest(interactive) || dialog.open || getSelection()?.isCollapsed === false || performance.now() < ignoreTapUntil) return;
+    if (current === 0) openGate();
+    else turn(event.clientX < document.documentElement.clientWidth / 2 ? 1 : -1);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const direction = event.key === 'ArrowLeft' ? 1 : -1;
+    if (neighbor(current, direction) || (current === 0 && direction === 1)) {
+      event.preventDefault();
+      turn(direction);
+    }
+  });
+  main.addEventListener('touchstart', event => {
+    swipe = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  main.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
+  main.addEventListener('touchend', event => {
+    if (!swipe) return;
+    const { clientX, clientY } = event.changedTouches[0];
+    const dx = clientX - swipe.clientX;
+    const dy = clientY - swipe.clientY;
+    swipe = null;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+      ignoreTapUntil = performance.now() + 450;
+      turn(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    imageView.removeAttribute('src');
+    zoomTrigger?.focus();
+  });
+
+  showPage();
+}
+</script>
+</body>
+</html>
