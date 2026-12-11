@@ -1,0 +1,50 @@
+name: Prepare compressed portfolio images
+on:
+  push:
+    branches: [perf-image-optimization]
+    paths: ['.github/workflows/prepare-images.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Compress images and preserve dimensions
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import re
+          path=Path('index.html')
+          html=path.read_text()
+          for p in sorted(Path('assets').glob('*')):
+              if p.suffix.lower() not in ('.png','.jpg','.jpeg') or p.stat().st_size < 100000:
+                  continue
+              with Image.open(p) as source:
+                  image=ImageOps.exif_transpose(source)
+                  image=image.convert('RGBA' if 'A' in image.getbands() or 'transparency' in image.info else 'RGB')
+                  out=p.with_suffix('.webp')
+                  quality=88 if p.name!='df7e0ecc2a361b02.png' else 84
+                  image.save(out,'WEBP',quality=quality,method=6)
+                  if out.stat().st_size >= p.stat().st_size:
+                      out.unlink()
+                      continue
+                  with Image.open(out) as check:
+                      assert check.size == image.size
+                      check.verify()
+                  print(p, p.stat().st_size, out.stat().st_size)
+                  html=html.replace(p.as_posix(),out.as_posix())
+          path.write_text(html)
+          PY
+      - name: Commit optimized files to review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets
+          git diff --cached --quiet || git commit -m "Compress portfolio images while retaining original assets"
+          git push origin HEAD:perf-image-optimization
